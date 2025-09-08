@@ -294,7 +294,7 @@ chatSchema.methods.setSatisfaction = function(rating, feedback = null) {
 };
 
 // Método para transferir chat
-chatSchema.methods.transfer = function(toUserId, byUserId, reason = null) {
+chatSchema.methods.transferChat = function(toUserId, byUserId, reason = null) {
   this.transfer = {
     transferred: true,
     transferredTo: toUserId,
