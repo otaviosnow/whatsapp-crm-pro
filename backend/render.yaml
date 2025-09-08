@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: whatsapp-crm-api
+    env: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: MONGODB_URI
+        fromDatabase:
+          name: whatsapp-crm-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: FRONTEND_URL
+        value: https://whatsapp-crm-dashboard.onrender.com
+      - key: DASHBOARD_URL
+        value: https://whatsapp-crm-dashboard.onrender.com
+
+databases:
+  - name: whatsapp-crm-db
+    plan: starter
